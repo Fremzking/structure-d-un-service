@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+/*MINI_PROJET : Vente Négociée*/
+
+        console.log("Bienvenue à Yilmde_Tech. Nous sommes spécialisés dans la commercialisation de produit écologique tels que les couverts, et les kits de restauration rapide. Cette société est sur le point de voir le jour et souhaite se faire une place sue le marché. Elle a décidé de miser sur la rapidité du service et la compétence du personnel.")
+        
+    /*LES ACTEURS*/
+
+        /*Une classe Humains*/
+        class Humain {
+            constructor (firstname, secondname, profession) {
+                this.firstname = firstname;
+                this.secondname = secondname;
+                this.profession = profession;
+            }
+
+            static conv() {
+                console.log("Bonjour comment vous allez ?")
+            }
+        }
+
+        /*Classe CLIENTS*/
+        class Clients extends Humain {
+            constructor (firstname, secondname, profession) {
+                super(firstname, secondname, profession)
+                this.product = null
+                this.profession = null
+              
+            }
+
+            Productwish(product, nb) {
+                this.product = product;
+                this.nb = nb
+
+            }
+        }
+
+        /*classe VENDEUR*/
+        class Vendeur extends Humain {
+            constructor (firstname, secondname, profession,  sell_rate, fix_salary) {
+                super(firstname, secondname, profession);
+                this.sell_rate = sell_rate;
+                this.fix_salary = fix_salary;
+                this.profession = "vendeur"
+            }
+
+            /*le prix avec les taux d'intérêt du vendeur*/
+            rate_price (price) {
+                return (price + (price*this.sell_rate))
+            }
+            
+            /*le prix total de n produit*/
+            rate_total_product (price, n) {
+                return n* this.rate_price(price)
+            }
+
+        }
+
+        /*Classe CHEF_RAYON*/
+        class Chefrayon extends Vendeur {
+            constructor (firstname, secondname, profession, sell_rate, fix_salary, section) {
+                super(firstname, secondname, "chef_rayon", sell_rate, fix_salary);
+                this.section = section
+            }
+
+            destock(stock, n) {
+               if (stock.nbProduice === 0) {
+               stock.nbProduice += n
+              }
+            }
+        }
+
+        /*Classe CAISSIER*/
+        class Caissier extends Humain {
+            constructor (firstname, secondname, profession) {
+                super(firstname, secondname, profession)
+
+            }
+
+            caisseStatu() {
+                return true
+            }
+        }
+
+        /*Classe RAYON*/
+        class Rayon {
+            constructor (number, categoryOfProduice, manager) {
+                this.number = number;
+                this.categoryOfProduice = categoryOfProduice;
+                this.manager = manager}
+
+            get number() {
+                return this.number
+            }
+
+        }
+
+        /*Classe STOCK*/
+        class Stock {
+            constructor (nbProduice) {
+                this.nbProduice = nbProduice
+            }
+        }
+
+        /*Classe FACTURE*/
+        class Facture {
+            constructor (firstname, secondname, matricule, produits, quantity, total, etat) {
+                this.firstname = firstname;
+                this .secondname = secondname;
+                this.matricule = matricule;
+                this.produits = produits;
+                this.quantity = quantity;
+                this.total = total;
+                this.etat = etat;
+            }
+
+            get total() {
+                return this._total
+            }
+            
+            /*return l'état acquitté ou pas */
+            get etat() {
+                return this._etat
+            }
+        }
+
+        /* Definir une classe qui va permettre de creer tous les autres services*/
+        class departement {
+            constructor (name, description) {
+                this.name = name;
+                this.description = description;
+            }
+        }
+
+        /*La Classe servicePersonnel*/
+        class ServicePersonnel extends departement {
+            constructor (name, description, chiffreAffaire) {
+                super(name, description);
+                this.chiffreAffaire = chiffreAffaire;
+            }
+        }
+
+        /*Classe ARCTICLE*/
+        class Article {
+            constructor (name, price, stock) {
+                this.name = name;
+                this.price = price;
+                this.stock = stock
+            }
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
